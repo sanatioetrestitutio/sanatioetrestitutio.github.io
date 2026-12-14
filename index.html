@@ -14,7 +14,8 @@
 <link rel="icon" href="data:image/webp;base64,UklGRrgDAABXRUJQVlA4IKwDAADQEQCdASpAAEAAPm0qkkYkIiGhKhzNEIANiWYAzPkRZANsddrnoAfsB1nX7ZekBTInzPAVZtRGjm7Qtqjqopm/ju+pfYD/WTrJftV7Kv7ANdIBY3V58jwGWYVpBDys4JsnIh0fN3Ffznx/YNQouBzifrWkPkA9f8pnJulkMCna1ve0kHKEwlP4x4UjARykXqQ5OND7HvFwAP7/2HmT9sd3mxpw3RpMVVUNpm1bHftLD8fRh5wWVvY/UQzsCn8375TYv+hqbkw3leHsnot3l2XZ3rQFOp29QMHF2pXMPP5YpwJ4jWmWIagFy9ed8Q/4FWAcHbAtN+GqzeT9dc2tmeGHIMFnfov+7JK/3CVskflmf3N6Li6dP1BT4FpHR8cS+6XLnt+phjvaOi/R0y9WNWGsphmZILWvgFKEwoZ1ngeE1sWP/nokBJlIXfJVBBi4QDie4qvUuwVWv0hCCS7YAIMo752BiWAckGtif0f0vYmOf0CNpsVGPfLUs02Bz7WkP40BuTb4k5kL/ENnI/oc0lJZUS9wkDFjTMov7FjhWQdI9JOPHM/yQuIdxLPtkphQzKPheLXZnmsVHoOfRH+3HWjhhdZCBL9NKg4ObLHFKDnrCiesZr3BP0eidOiDhzNmsA7CIQRh23a2Q6z6KW8ZGe2TtALEJK1aW9bLtbhPA1ac59RegR/f4fzO5w84EypPOcuu4KhMD5Z874C52jbp4G8gTSFSQcUaZnHzZyaIgjiMbfZE2tx+WI3zpQAUBGw/+QJ4xBKDuT3YZ4Os3o9YMeSBTrsNOxQcbXSAhqG+mwBZ67/wwyVopVXPYzAyQ6ccF3XqnN/fLZLIin9AVZ1py/oVlJae7liPtHIWHQ0houkixSnqOBkYiWV7OoDrMKZuPuLLfk3DZ/7YffG6nhUjSY7CE0jOj7eXwXNW4oxMIJlJhTzCjHG/5ivKODN2Hl5+2WzXxJm94+s+dI7TNkrzJKN5AwX/4ZImPejs75zVOOqHggL9geWmwSBMkMFCRVl3EOTiU+JN+af5HRotXlG5n/zTX/D0hyFO7J8KRc63812YFn8tr+SFg8W1TcSmAEPW7z39gfr1RYYFjROjolTCMTH+jw3xhzy8FTeJIdQl58ZXVYfSSEWBU8iAqAGmYLoaocLZDO51TA46jWy07928OizvYmRpzPXisc4F0Jd2NR6tE+mOuYgq928ugcMdFooKJb3DQqAKUBUalEYsVzwUNyxnb8ILn83r3/miwAAA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap"></noscript>
 <style>
 :root{--black:#0b0707;--bone:#efe6d6;--sand:#cdb48e;--dim:#b9ae9c;--red:#e0242a;--blood:#a8121a;--line:#4a1519}
 *{box-sizing:border-box}
@@ -73,7 +74,7 @@ section{padding:2.8rem 0}
 .step p{margin:0;font-size:1.05rem}
 .step:not(:last-child)::after{content:"→";position:absolute;right:-1.1rem;top:.9rem;color:var(--red);font-size:1.4rem}
 /* cierre */
-.bottom{display:grid;grid-template-columns:1fr 1.3fr;gap:1.5rem;align-items:center}
+.bottom{max-width:560px}
 .reco{text-align:center}
 .reco h2{font-size:1.2rem;margin-bottom:.6rem}
 .reco p{font-style:italic;margin:0 0 .6rem}
@@ -88,11 +89,13 @@ footer a{color:var(--bone)}
  .hero{grid-template-columns:1fr}
  .hero .art{max-width:260px;margin:0 auto;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
  .two{grid-template-columns:1fr}.two .sep{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
- .bottom{grid-template-columns:1fr}
+ .bottom{max-width:560px}
  .step:not(:last-child)::after{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .skip{position:absolute;left:-999px;top:0;background:var(--bone);color:#000;padding:.5rem 1rem;z-index:9}.skip:focus{left:.5rem;top:.5rem}
+.wa{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;z-index:20;box-shadow:0 4px 16px rgba(0,0,0,.6)}.wa svg{width:32px;height:32px;fill:#fff}.wa:hover{background:#1ebe5a}
+.two p:last-child{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -102,7 +105,7 @@ footer a{color:var(--bone)}
   <img src="data:image/webp;base64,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" width="84" height="84" alt="Ouroboros con el símbolo de Plutón">
   <div class="brand cin">Sanatio et Restitutio</div>
   <nav aria-label="Principal">
-    <a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#productos">Productos</a><a href="#sobre-mi">Sobre mí</a><a href="#proceso">Sesiones</a><a href="#recomendaciones">Recomendaciones</a><a href="#contacto">Contacto</a>
+    <a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#productos">Productos</a><a href="#sobre-mi">Sobre mí</a><a href="#proceso">Sesiones</a><a href="#contacto">Contacto</a>
   </nav>
 </header>
 
@@ -145,14 +148,12 @@ footer a{color:var(--bone)}
   <div>
     <h2>Sobre mí</h2>
     <p>Acompaño procesos de búsqueda, transformación y autoconocimiento integrando la guía del Tarot, la Tameana y la Mesa Cuántica desde una mirada intuitiva, energética y consciente.</p>
-    <a class="btn" href="https://instagram.com/sanatioetrestitutio">Conocé mi historia</a>
   </div>
   <div class="sep" aria-hidden="true"></div>
   <div>
     <div class="moons" aria-hidden="true">☽ ● ☾</div>
     <h2>¿Cómo es una sesión conmigo?</h2>
     <p>Un espacio de escucha, guía y trabajo energético para atender tu intención, liberar bloqueos y acompañar tu proceso.</p>
-    <a class="btn" href="#proceso">Ver el detalle de la sesión</a>
   </div>
 </div></section>
 <hr class="rule">
@@ -168,12 +169,7 @@ footer a{color:var(--bone)}
 </div></section>
 <hr class="rule">
 
-<section id="recomendaciones"><div class="wrap bottom">
-  <div class="reco">
-    <h2>Recomendaciones</h2>
-    <p>Tips y sugerencias para que tu proceso sea más profundo y efectivo.</p>
-    <a href="https://instagram.com/sanatioetrestitutio">Ver recomendaciones →</a>
-  </div>
+<section id="reservar"><div class="wrap bottom">
   <div class="cta" id="contacto">
     <h2>¿Lista/o para tu sesión?</h2>
     <p>Elegí el servicio que resuene con vos y agendá tu turno.</p>
@@ -184,5 +180,6 @@ footer a{color:var(--bone)}
 
 <footer>Sanatio et Restitutio &nbsp;✦&nbsp; Montevideo, Uruguay &nbsp;✦&nbsp; Sesiones online y presenciales &nbsp;✦&nbsp; <a href="https://wa.me/59891903594?text=Hola%2C%20quiero%20reservar%20una%20sesi%C3%B3n.">WhatsApp</a> &amp; <a href="https://instagram.com/sanatioetrestitutio">Instagram @sanatioetrestitutio</a></footer>
 </div>
+<a class="wa" href="https://wa.me/59891903594?text=Hola%2C%20quiero%20consultar%20por%20una%20sesi%C3%B3n." aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 </body>
 </html>
